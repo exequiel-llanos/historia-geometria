@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historia y Epistemología | Geometría Euclidiana</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:    #1e293b;
+      --blue:    #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-bd: #bfdbfe;
+      --gold:    #f59e0b;
+      --gold-bg: #fefce8;
+      --gold-bd: #fde68a;
+      --gray-50: #f9fafb;
+      --gray-100:#f3f4f6;
+      --gray-200:#e5e7eb;
+      --gray-300:#d1d5db;
+      --gray-400:#9ca3af;
+      --gray-500:#6b7280;
+      --gray-600:#4b5563;
+      --gray-900:#111827;
+      --white:   #ffffff;
+      --red:     #dc2626;
+      --red-bg:  #fef2f2;
+      --red-bd:  #fecaca;
+      --green:   #059669;
+      --green-bg:#f0fdf4;
+      --green-bd:#bbf7d0;
+      --purple:  #7c3aed;
+      --purple-bg:#ede9fe;
+      --purple-bd:#ddd6fe;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--white);
+      color: var(--gray-900);
+      min-height: 100vh;
+    }
+
+    /* ── Nav ── */
+    nav {
+      background: #2a2a2a;
+      padding: .75rem 2rem;
+      display: flex; align-items: center; gap: .5rem; font-size: .82rem;
+    }
+    nav a { color: rgba(255,255,255,.55); text-decoration: none; }
+    nav a:hover { color: white; }
+    nav span.sep { color: rgba(255,255,255,.25); }
+    nav span.current { color: white; font-weight: 600; }
+
+    /* ── Header ── */
+    .page-header {
+      background: var(--gray-50);
+      border-top: 4px solid var(--gold);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 2rem;
+    }
+    .ph-inner { max-width: 1080px; margin: 0 auto; text-align: center; }
+    .ph-tag {
+      display: inline-block; font-size: .68rem; letter-spacing: .12em;
+      text-transform: uppercase;
+      background: var(--gold-bg); color: #92400e;
+      border: 1px solid var(--gold-bd);
+      padding: .22rem .75rem; border-radius: 20px; margin-bottom: .7rem;
+    }
+    .ph-title { font-size: 1.45rem; font-weight: 700; margin-bottom: .3rem; color: var(--gray-900); }
+    .ph-desc  { font-size: .85rem; color: var(--gray-600); max-width: 680px; margin: 0 auto; line-height: 1.6; }
+
+    .accent-bar { height: 4px; background: linear-gradient(90deg, #f59e0b, #fde68a, transparent); }
+
+    /* ── Sección intro epistemológica ── */
+    .intro-section {
+      max-width: 1080px; margin: 2rem auto 0;
+      padding: 0 2rem;
+    }
+    .intro-title {
+      font-size: .68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .12em; color: var(--gray-400); margin-bottom: 1rem;
+    }
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem; margin-bottom: .5rem;
+    }
+    .quote-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 1.1rem 1.1rem 1rem;
+      position: relative;
+    }
+    .quote-card::before {
+      content: '"';
+      position: absolute; top: .5rem; left: .8rem;
+      font-size: 3rem; color: var(--gold); opacity: .35;
+      font-family: Georgia, serif; line-height: 1;
+    }
+    .quote-text {
+      font-size: .82rem; font-style: italic; color: var(--gray-700, #374151);
+      line-height: 1.65; padding-left: .5rem; margin-bottom: .6rem;
+    }
+    .quote-author {
+      font-size: .7rem; font-weight: 700; color: var(--gray-500);
+      text-transform: uppercase; letter-spacing: .06em;
+    }
+
+    /* ── Transición epistemológica ── */
+    .transition-band {
+      max-width: 1080px; margin: 1.5rem auto 0;
+      padding: 0 2rem;
+    }
+    .transition-row {
+      display: flex; gap: 0; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+    .t-era {
+      flex: 1; padding: .85rem 1rem; text-align: center;
+      position: relative;
+    }
+    .t-era + .t-era::before {
+      content: '→';
+      position: absolute; left: -10px; top: 50%; transform: translateY(-50%);
+      font-size: 1rem; color: var(--gray-400); z-index: 1;
+    }
+    .t-era.era-pre { background: #fff7ed; border-right: 1px solid var(--gray-200); }
+    .t-era.era-gre { background: var(--blue-bg); border-right: 1px solid var(--gray-200); }
+    .t-era.era-euc { background: var(--gold-bg); }
+    .t-label {
+      font-size: .6rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; margin-bottom: .3rem;
+    }
+    .t-label.pre { color: #92400e; }
+    .t-label.gre { color: #1e40af; }
+    .t-label.euc { color: #92400e; }
+    .t-name { font-size: .82rem; font-weight: 700; color: var(--gray-900); margin-bottom: .2rem; }
+    .t-desc { font-size: .72rem; color: var(--gray-600); }
+
+    /* ── Leyenda de eras ── */
+    .legend-row {
+      max-width: 1080px; margin: 1.8rem auto 0;
+      padding: 0 2rem;
+      display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+    }
+    .legend-label { font-size: .7rem; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: .08em; }
+    .leg-item { display: flex; align-items: center; gap: .4rem; font-size: .75rem; color: var(--gray-600); }
+    .leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Timeline ── */
+    .timeline-wrap {
+      max-width: 1080px; margin: .8rem auto 0;
+      padding: 0 2rem;
+    }
+    .timeline-scroll {
+      overflow-x: auto;
+      padding-bottom: .5rem;
+    }
+    .timeline-scroll::-webkit-scrollbar { height: 4px; }
+    .timeline-scroll::-webkit-scrollbar-track { background: var(--gray-100); border-radius: 2px; }
+    .timeline-scroll::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 2px; }
+
+    .timeline {
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      min-width: 900px;
+      padding: 3.5rem 1rem 1rem;
+    }
+    .timeline-line {
+      position: absolute;
+      bottom: 2.4rem;
+      left: 1rem; right: 1rem;
+      height: 3px;
+      background: linear-gradient(90deg, #d97706, #1d4ed8 60%, #f59e0b);
+      border-radius: 2px;
+    }
+    .era-zone {
+      display: flex;
+      gap: 0;
+      align-items: flex-end;
+      position: relative;
+      flex: 1;
+    }
+    .era-zone + .era-zone {
+      border-left: 1.5px dashed var(--gray-300);
+      margin-left: .5rem;
+      padding-left: .5rem;
+    }
+    .era-zone-label {
+      position: absolute;
+      top: -3.2rem;
+      left: 50%; transform: translateX(-50%);
+      font-size: .58rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--gray-400);
+      white-space: nowrap;
+    }
+
+    .tl-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      flex: 1;
+      min-width: 70px;
+      position: relative;
+      padding-bottom: 1.6rem;
+      transition: transform .15s;
+    }
+    .tl-node:hover { transform: translateY(-2px); }
+
+    .tl-name {
+      font-size: .62rem; font-weight: 600; color: var(--gray-600);
+      text-align: center; line-height: 1.3; margin-bottom: .5rem;
+      max-width: 70px;
+    }
+    .tl-dates {
+      font-size: .55rem; color: var(--gray-400);
+      text-align: center; margin-bottom: .45rem;
+      white-space: nowrap;
+    }
+    .tl-icon-wrap {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      border: 2.5px solid;
+      transition: all .15s;
+      background: white;
+      position: relative; z-index: 2;
+    }
+    .tl-node.active .tl-icon-wrap {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 4px rgba(245,158,11,.3);
+    }
+    .tl-node[data-era="antigua"] .tl-icon-wrap { border-color: #d97706; color: #d97706; }
+    .tl-node[data-era="griega"]  .tl-icon-wrap { border-color: #1d4ed8; color: #1d4ed8; }
+    .tl-node[data-era="euclides"] .tl-icon-wrap { border-color: #f59e0b; color: #f59e0b; background: var(--gold-bg); }
+    .tl-node[data-era="post"]    .tl-icon-wrap { border-color: #7c3aed; color: #7c3aed; }
+
+    .tl-node[data-era="antigua"].active .tl-icon-wrap { background: #fff7ed; box-shadow: 0 0 0 5px rgba(217,119,6,.2); }
+    .tl-node[data-era="griega"].active  .tl-icon-wrap { background: var(--blue-bg); box-shadow: 0 0 0 5px rgba(29,78,216,.2); }
+    .tl-node[data-era="euclides"].active .tl-icon-wrap { box-shadow: 0 0 0 5px rgba(245,158,11,.3); }
+    .tl-node[data-era="post"].active    .tl-icon-wrap { background: var(--purple-bg); box-shadow: 0 0 0 5px rgba(124,58,237,.2); }
+
+    /* ── Panel de detalle ── */
+    .detail-panel {
+      max-width: 1080px; margin: 1.5rem auto 0;
+      padding: 0 2rem;
+      display: none;
+    }
+    .detail-panel.open { display: block; }
+
+    .detail-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      animation: slideIn .2s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-head {
+      padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .detail-icon { font-size: 2rem; flex-shrink: 0; }
+    .detail-meta { flex: 1; }
+    .detail-era-tag {
+      font-size: .6rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; padding: .18rem .6rem; border-radius: 4px;
+      display: inline-block; margin-bottom: .3rem;
+    }
+    .era-tag-antigua  { background: #fff7ed; color: #92400e; border: 1px solid #fed7aa; }
+    .era-tag-griega   { background: var(--blue-bg); color: #1e40af; border: 1px solid var(--blue-bd); }
+    .era-tag-euclides { background: var(--gold-bg); color: #92400e; border: 1px solid var(--gold-bd); }
+    .era-tag-post     { background: var(--purple-bg); color: #5b21b6; border: 1px solid var(--purple-bd); }
+
+    .detail-name { font-size: 1.15rem; font-weight: 700; color: var(--gray-900); }
+    .detail-dates { font-size: .8rem; color: var(--gray-500); margin-top: .1rem; }
+    .detail-location { font-size: .75rem; color: var(--gray-400); }
+    .detail-brief { font-size: .82rem; color: var(--gray-600); line-height: 1.5; max-width: 480px; }
+
+    /* Tabs */
+    .detail-tabs {
+      display: flex; border-bottom: 1px solid var(--gray-200);
+      background: var(--gray-50);
+    }
+    .tab-btn {
+      padding: .65rem 1.2rem;
+      font-size: .78rem; font-weight: 600;
+      border: none; background: none; cursor: pointer;
+      color: var(--gray-500); font-family: inherit;
+      border-bottom: 2.5px solid transparent;
+      transition: all .13s;
+    }
+    .tab-btn:hover { color: var(--gray-900); }
+    .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
+
+    /* Tab content */
+    .tab-pane { display: none; padding: 1.4rem 1.5rem; }
+    .tab-pane.active { display: block; }
+
+    .ctx-text {
+      font-size: .83rem; color: var(--gray-600); line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .contrib-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+    .contrib-list li {
+      display: flex; align-items: flex-start; gap: .65rem;
+      font-size: .82rem; color: var(--gray-700, #374151); line-height: 1.5;
+    }
+    .contrib-list li::before {
+      content: '▸';
+      color: var(--blue); flex-shrink: 0; margin-top: .05rem; font-size: .8rem;
+    }
+
+    .teach-block {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-bd);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      font-size: .82rem; color: #1e3a8a; line-height: 1.7;
+    }
+    .teach-label {
+      font-size: .62rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--blue); display: block; margin-bottom: .4rem;
+    }
+
+    /* ── Sección Los Elementos ── */
+    .elementos-section {
+      max-width: 1080px; margin: 2.5rem auto 0;
+      padding: 0 2rem;
+    }
+    .section-header {
+      display: flex; align-items: center; gap: .75rem; margin-bottom: 1.2rem;
+    }
+    .section-icon { font-size: 1.4rem; }
+    .section-title { font-size: 1rem; font-weight: 700; color: var(--gray-900); }
+    .section-sub { font-size: .78rem; color: var(--gray-500); }
+
+    .postulados-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 640px) { .postulados-grid { grid-template-columns: 1fr; } }
+
+    .post-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      display: flex; gap: .75rem;
+    }
+    .post-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--gold-bg); border: 2px solid var(--gold);
+      color: #92400e; font-weight: 700; font-size: .78rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .post-num.special { background: var(--blue-bg); border-color: var(--blue); color: #1e40af; }
+    .post-content { flex: 1; }
+    .post-text { font-size: .82rem; color: var(--gray-700, #374151); line-height: 1.55; }
+    .post-note {
+      font-size: .72rem; color: var(--gray-500);
+      margin-top: .35rem; font-style: italic;
+    }
+
+    .libros-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: .65rem;
+    }
+    .libro-chip {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: .6rem .85rem;
+      display: flex; gap: .6rem; align-items: flex-start;
+    }
+    .libro-num {
+      font-size: .65rem; font-weight: 700; color: var(--gray-400);
+      text-transform: uppercase; letter-spacing: .05em;
+      background: var(--gray-200); border-radius: 4px;
+      padding: .15rem .45rem; flex-shrink: 0; margin-top: .1rem;
+    }
+    .libro-text { font-size: .76rem; color: var(--gray-700, #374151); line-height: 1.4; }
+    .libro-ref  { font-size: .65rem; color: var(--gray-400); margin-top: .2rem; }
+
+    /* ── Sección gran transición ── */
+    .transition-section {
+      max-width: 1080px; margin: 2.5rem auto 3rem;
+      padding: 0 2rem;
+    }
+    .trans-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 700px) { .trans-cards { grid-template-columns: 1fr; } }
+    .trans-card {
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+    .trans-head {
+      padding: .85rem 1rem;
+      font-size: .7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    .trans-head.pre { background: #fff7ed; color: #92400e; }
+    .trans-head.gre { background: var(--blue-bg); color: #1e40af; }
+    .trans-head.euc { background: var(--gold-bg); color: #78350f; }
+    .trans-body { padding: .9rem 1rem; }
+    .trans-char {
+      font-size: .75rem; color: var(--gray-600); line-height: 1.6;
+      margin-bottom: .4rem;
+    }
+    .trans-char b { color: var(--gray-900); }
+    .trans-example {
+      background: var(--gray-50); border-radius: 6px;
+      padding: .5rem .7rem; font-size: .72rem; color: var(--gray-500);
+      font-style: italic; margin-top: .7rem;
+    }
+
+    /* divisor */
+    .divider {
+      max-width: 1080px; margin: 2rem auto 0;
+      padding: 0 2rem;
+      height: 1px; background: var(--gray-200);
+    }
+
+    /* ── Pestañas de Los Elementos ── */
+    .elem-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--gray-200);
+      gap: .2rem;
+      margin-bottom: 0;
+    }
+    .elem-tab {
+      padding: .72rem 1.35rem;
+      font-size: .82rem; font-weight: 600;
+      border: 1px solid transparent; border-bottom: none;
+      background: none; cursor: pointer;
+      color: var(--gray-500); font-family: inherit;
+      border-radius: 8px 8px 0 0;
+      margin-bottom: -2px;
+      transition: color .13s, background .13s;
+    }
+    .elem-tab:hover { color: var(--gray-900); background: var(--gray-100); }
+    .elem-tab.active {
+      color: var(--navy);
+      background: var(--white);
+      border-color: var(--gray-200);
+      border-bottom-color: var(--white);
+      box-shadow: 0 -2px 0 0 var(--gold);
+    }
+    .elem-pane { display: none; padding-top: 1.5rem; }
+    .elem-pane.active { display: block; }
+
+    /* ── Contenido pestaña Recurso Pedagógico ── */
+    .pedagogia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-bottom: 1rem;
+    }
+    @media (max-width: 640px) { .pedagogia-grid { grid-template-columns: 1fr; } }
+    .ped-block {
+      border-radius: 10px; padding: 1rem 1.1rem; border: 1px solid;
+    }
+    .ped-label {
+      font-size: .68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; margin-bottom: .5rem; display: block;
+    }
+    .ped-text { font-size: .82rem; line-height: 1.75; }
+    .ped-list {
+      padding-left: 1.1rem; font-size: .82rem;
+      line-height: 1.8; color: inherit; margin: 0;
+    }
+    .ped-blue   { background: var(--blue-bg);   border-color: var(--blue-bd);   color: #1e3a8a; }
+    .ped-blue   .ped-label { color: var(--blue); }
+    .ped-gold   { background: var(--gold-bg);   border-color: var(--gold-bd);   color: #78350f; }
+    .ped-gold   .ped-label { color: #92400e; }
+    .ped-green  { background: var(--green-bg);  border-color: var(--green-bd);  color: #064e3b; }
+    .ped-green  .ped-label { color: var(--green); }
+    .ped-purple { background: var(--purple-bg); border-color: var(--purple-bd); color: #3b0764; }
+    .ped-purple .ped-label { color: var(--purple); }
+    .ped-nota {
+      display: flex; gap: .75rem; align-items: flex-start;
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: 8px; padding: .85rem 1rem;
+      font-size: .78rem; color: var(--gray-600); line-height: 1.65;
+    }
+    .ped-nota-icon { font-size: 1rem; flex-shrink: 0; margin-top: .05rem; }
+
+    /* ── Principio de Recapitulación ── */
+    .recap-section {
+      max-width: 1080px; margin: 1.6rem auto 0; padding: 0 2rem;
+    }
+    .recap-card {
+      background: var(--blue-bg); border: 1px solid var(--blue-bd);
+      border-radius: 12px; padding: 1.3rem 1.5rem;
+      display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.4rem;
+      align-items: start;
+    }
+    .recap-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: #dbeafe; border: 1.5px solid var(--blue-bd);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; flex-shrink: 0;
+    }
+    .recap-head { display: flex; flex-direction: column; }
+    .recap-label {
+      font-size: .62rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .12em; color: #1e40af; margin-bottom: .3rem;
+    }
+    .recap-quote {
+      font-size: .83rem; font-style: italic; color: #1e3a8a;
+      line-height: 1.65; margin-bottom: .6rem;
+    }
+    .recap-author { font-size: .72rem; font-weight: 700; color: #3b82f6; }
+    .recap-parallels {
+      grid-column: 1 / -1; display: grid;
+      grid-template-columns: repeat(3,1fr); gap: .75rem; margin-top: .2rem;
+    }
+    @media(max-width:640px){ .recap-parallels { grid-template-columns: 1fr; } }
+    .recap-era {
+      border-radius: 9px; padding: .75rem .9rem;
+      border: 1px solid; display: flex; gap: .55rem; align-items: flex-start;
+    }
+    .recap-era.era-prac  { background: #fff7ed; border-color: #fed7aa; }
+    .recap-era.era-demo  { background: var(--blue-bg); border-color: var(--blue-bd); }
+    .recap-era.era-axio  { background: var(--gold-bg); border-color: var(--gold-bd); }
+    .re-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      font-size: .68rem; font-weight: 800; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .era-prac .re-num  { background: #fed7aa; color: #92400e; }
+    .era-demo .re-num  { background: #bfdbfe; color: #1e40af; }
+    .era-axio .re-num  { background: var(--gold-bd); color: #78350f; }
+    .re-title { font-size: .77rem; font-weight: 700; margin-bottom: .2rem; }
+    .era-prac .re-title  { color: #92400e; }
+    .era-demo .re-title  { color: #1e40af; }
+    .era-axio .re-title  { color: #78350f; }
+    .re-hist { font-size: .71rem; color: var(--gray-600); margin-bottom: .22rem; }
+    .re-vh   { font-size: .7rem; font-weight: 600; }
+    .era-prac .re-vh { color: #92400e; }
+    .era-demo .re-vh { color: #1e40af; }
+    .era-axio .re-vh { color: #78350f; }
+    .re-ped  { font-size: .68rem; color: var(--gray-500); margin-top: .18rem; }
+    .recap-implication {
+      grid-column: 1 / -1; background: white; border: 1px solid var(--blue-bd);
+      border-radius: 8px; padding: .7rem 1rem;
+      font-size: .78rem; color: #1e3a8a; line-height: 1.65; margin-top: -.15rem;
+    }
+    .recap-implication strong { color: #1d4ed8; }
+
+    /* ── MKT badge en panel de detalle ── */
+    .mkt-strip {
+      display: flex; gap: .5rem; flex-wrap: wrap;
+      margin-bottom: .75rem;
+    }
+    .mkt-badge {
+      font-size: .65rem; font-weight: 700; letter-spacing: .05em;
+      padding: .22rem .65rem; border-radius: 5px;
+      display: inline-flex; align-items: center; gap: .3rem;
+    }
+    .mkt-kcc  { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
+    .mkt-kcs  { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .mkt-kct  { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+    .mkt-sck  { background: var(--blue-bg); color: #1e40af; border: 1px solid var(--blue-bd); }
+    .mkt-hck  { background: var(--gray-100); color: var(--gray-600); border: 1px solid var(--gray-200); }
+    .mkt-label { font-size: .7rem; color: var(--gray-500); font-weight: 600; }
+
+    /* ── Era Selector Tabs ── */
+    .era-selector { max-width: 1080px; margin: 1.5rem auto 0; padding: 0 2rem; }
+    .era-tabs { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .era-tab-btn {
+      display: flex; flex-direction: column; align-items: flex-start;
+      padding: .5rem .95rem; border-radius: 8px 8px 0 0;
+      border: 1px solid var(--gray-200); border-bottom: none;
+      background: var(--white); cursor: pointer; font-family: inherit;
+      color: var(--gray-600); transition: background .13s, color .13s;
+      flex-shrink: 0; line-height: 1.25; text-align: left;
+    }
+    .era-tab-btn:hover { background: var(--gray-50); }
+    .era-tab-btn.active { color: white; border-color: transparent; }
+    .era-tab-btn[data-era="prehelena"].active     { background: #b45309; }
+    .era-tab-btn[data-era="griega"].active         { background: #1d4ed8; }
+    .era-tab-btn[data-era="helenismo"].active      { background: #92400e; }
+    .era-tab-btn[data-era="moderna"].active        { background: #065f46; }
+    .era-tab-btn[data-era="contemporanea"].active  { background: #5b21b6; }
+    .era-tab-name  { font-size: .75rem; font-weight: 700; }
+    .era-tab-dates { font-size: .62rem; opacity: .75; }
+    .era-desc-strip {
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: 0 8px 8px 8px; padding: .6rem 1rem 0.5rem;
+      font-size: .78rem; color: var(--gray-600); line-height: 1.6;
+      margin-bottom: .4rem;
+    }
+
+    /* ── Era colors — timeline nodes ── */
+    .tl-node[data-era="prehelena"]    .tl-icon-wrap { border-color: #d97706; }
+    .tl-node[data-era="helenismo"]    .tl-icon-wrap { border-color: #b45309; background: var(--gold-bg); }
+    .tl-node[data-era="moderna"]      .tl-icon-wrap { border-color: #059669; }
+    .tl-node[data-era="contemporanea"].tl-icon-wrap { border-color: #7c3aed; }
+
+    .tl-node[data-era="prehelena"].active     .tl-icon-wrap { background: #fff7ed; box-shadow: 0 0 0 5px rgba(217,119,6,.2); }
+    .tl-node[data-era="helenismo"].active     .tl-icon-wrap { box-shadow: 0 0 0 5px rgba(180,83,9,.25); }
+    .tl-node[data-era="moderna"].active       .tl-icon-wrap { background: var(--green-bg); box-shadow: 0 0 0 5px rgba(5,150,105,.2); }
+    .tl-node[data-era="contemporanea"].active .tl-icon-wrap { background: var(--purple-bg); box-shadow: 0 0 0 5px rgba(124,58,237,.2); }
+
+    /* ── Era tags — detail panel ── */
+    .era-tag-prehelena    { background: #fff7ed;         color: #92400e; border: 1px solid #fed7aa; }
+    .era-tag-helenismo    { background: var(--gold-bg);  color: #92400e; border: 1px solid var(--gold-bd); }
+    .era-tag-moderna      { background: var(--green-bg); color: #065f46; border: 1px solid var(--green-bd); }
+    .era-tag-contemporanea{ background: var(--purple-bg);color: #5b21b6; border: 1px solid var(--purple-bd); }
+
+    /* ── Pestañas internas compartidas (Transición / Nociones / Reflexión) ── */
+    .sec-tabs { display: flex; gap: .35rem; flex-wrap: wrap; margin: 1.1rem 0 0; }
+    .sec-tab {
+      padding: .4rem .9rem; border-radius: 6px 6px 0 0;
+      border: 1px solid var(--gray-200); border-bottom: none;
+      background: var(--gray-50); cursor: pointer; font-family: inherit;
+      font-size: .76rem; font-weight: 600; color: var(--gray-600);
+      transition: background .12s, color .12s;
+    }
+    .sec-tab:hover { background: var(--gray-100); }
+    .sec-tab.active { background: var(--navy); color: white; border-color: var(--navy); }
+    .sec-pane { display: none; padding-top: 1.1rem; }
+    .sec-pane.active { display: block; }
+
+    /* ── Pestañas de página (nivel sección) ── */
+    .page-tabs-nav {
+      max-width: 1080px; margin: 0 auto; padding: 1.5rem 2rem 0;
+      display: flex; gap: .35rem; flex-wrap: wrap;
+      border-bottom: 2px solid var(--gray-200);
+    }
+    .page-tab {
+      padding: .55rem 1.2rem; border-radius: 8px 8px 0 0;
+      border: 1px solid transparent;
+      background: transparent; cursor: pointer; font-family: inherit;
+      font-size: .8rem; font-weight: 600; color: var(--gray-500);
+      transition: all .13s; margin-bottom: -2px;
+    }
+    .page-tab:hover { color: var(--navy); background: var(--gray-50); }
+    .page-tab.active {
+      color: var(--navy); background: var(--white);
+      border-color: var(--gray-200); border-bottom-color: var(--white);
+    }
+    .page-pane { display: none; }
+    .page-pane.active { display: block; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../../index.html">🏠 Inicio</a>
+  <span class="sep">›</span>
+  <a href="#">Unidad 1</a>
+  <span class="sep">›</span>
+  <span class="current">Historia y Epistemología</span>
+</nav>
+
+<div class="page-header">
+  <div class="ph-inner">
+    <div class="ph-tag">Unidad 1 · Fundamentos de la Geometría Euclidiana</div>
+    <div class="ph-title">🏛️ Historia y Epistemología de la Geometría</div>
+    <div class="ph-desc">Recorre la historia de la geometría desde sus orígenes prácticos en Mesopotamia y Egipto hasta la gran síntesis euclidiana. Analiza las aportaciones de los matemáticos clave y su relevancia para la enseñanza.</div>
+  </div>
+</div>
+<div class="accent-bar"></div>
+
+<!-- Intro epistemológica -->
+<div class="intro-section">
+  <div class="intro-title">¿Por qué estudiar historia para enseñar geometría?</div>
+  <div class="quotes-grid">
+    <div class="quote-card">
+      <p class="quote-text">Un cierto conocimiento de la historia de la matemática debería formar parte indispensable del bagaje de conocimientos del matemático en general y del profesor de cualquier nivel en particular.</p>
+      <div class="quote-author">Miguel de Guzmán (1992)</div>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">La perspectiva histórica nos acerca a la matemática como ciencia humana: nos aproxima a las personalidades de los hombres que han ayudado a impulsarla a lo largo de muchos siglos, por motivaciones muy distintas.</p>
+      <div class="quote-author">Miguel de Guzmán (1992)</div>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">El aprendizaje de la Geometría de nuestro alumnado recapitula, de alguna forma, el mismo aprendizaje que ha realizado la humanidad. El profesorado debe tomar conciencia de las dificultades que ha costado adquirir determinados conceptos.</p>
+      <div class="quote-author">Historia de la Geometría Euclidiana</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Principio de Recapitulación ── -->
+<div class="recap-section">
+  <div class="recap-card">
+    <div class="recap-icon">♻️</div>
+    <div class="recap-head">
+      <span class="recap-label">Principio de Recapitulación · De Guzmán (1992)</span>
+      <p class="recap-quote">El aprendizaje de la Geometría de nuestro alumnado recapitula, de alguna forma, el mismo aprendizaje que ha realizado la humanidad. El profesorado debe tomar conciencia de las dificultades que ha costado adquirir determinados conceptos.</p>
+      <span class="recap-author">Miguel de Guzmán · <em>Tendencias innovadoras en Educación Matemática</em></span>
+    </div>
+    <div class="recap-parallels">
+      <div class="recap-era era-prac">
+        <div class="re-num">1</div>
+        <div>
+          <div class="re-title">Etapa Práctica</div>
+          <div class="re-hist">Mesopotamia · Egipto (c. 3000 a.C.)</div>
+          <div class="re-vh">Van Hiele Nivel 1 — Visualización</div>
+          <div class="re-ped">El estudiante identifica figuras por apariencia. No analiza propiedades ni demuestra.</div>
+        </div>
+      </div>
+      <div class="recap-era era-demo">
+        <div class="re-num">2</div>
+        <div>
+          <div class="re-title">Etapa Demostrativa</div>
+          <div class="re-hist">Griegos: Tales → Eudoxo (c. 600–350 a.C.)</div>
+          <div class="re-vh">Van Hiele Niveles 2–3 — Análisis y Deducción informal</div>
+          <div class="re-ped">El estudiante analiza propiedades y comienza a relacionarlas. Conjetura antes de demostrar.</div>
+        </div>
+      </div>
+      <div class="recap-era era-axio">
+        <div class="re-num">3</div>
+        <div>
+          <div class="re-title">Etapa Axiomática</div>
+          <div class="re-hist">Euclides y sucesores (c. 300 a.C.–s. XIX)</div>
+          <div class="re-vh">Van Hiele Nivel 4 — Deducción formal</div>
+          <div class="re-ped">El estudiante demuestra a partir de axiomas. Comprende la estructura lógica completa.</div>
+        </div>
+      </div>
+    </div>
+    <div class="recap-implication">
+      <strong>Implicación didáctica:</strong> El docente que conoce la historia de la geometría puede <em>anticipar</em> las dificultades de sus estudiantes, porque esas mismas dificultades le costaron siglos a la humanidad. Saber que los irracionales generaron una crisis pitagórica, o que el 5.° postulado fue polémico durante 2000 años, permite diseñar secuencias más sensibles al nivel de comprensión del estudiante. La historia es una hoja de ruta epistemológica para la enseñanza.
+    </div>
+  </div>
+</div>
+
+<!-- La gran transición epistemológica -->
+<div class="transition-band">
+  <div class="transition-row">
+    <div class="t-era era-pre">
+      <div class="t-label pre">Etapa Práctica</div>
+      <div class="t-name">Prehistoria · Mesopotamia · Egipto</div>
+      <div class="t-desc">Geometría para medir, construir y administrar. Sin demostraciones.</div>
+    </div>
+    <div class="t-era era-gre">
+      <div class="t-label gre">Etapa Demostrativa</div>
+      <div class="t-name">Griegos (Tales a Eudoxo)</div>
+      <div class="t-desc">Nace la necesidad de demostrar. Del problema concreto al teorema general.</div>
+    </div>
+    <div class="t-era era-euc">
+      <div class="t-label euc">Etapa Axiomática</div>
+      <div class="t-name">Euclides y sus sucesores</div>
+      <div class="t-desc">Primer sistema axiomático-deductivo de la historia. Paradigma por 2000 años.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Selector de eras + timeline -->
+<div class="era-selector">
+  <div class="era-tabs" id="eraTabs"></div>
+  <div class="era-desc-strip" id="eraDescStrip">Selecciona una era para explorar sus matemáticos y contribuciones geométricas.</div>
+</div>
+
+<div class="timeline-wrap">
+  <div class="timeline-scroll">
+    <div class="timeline" id="timeline">
+      <div class="timeline-line"></div>
+      <!-- generado por JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Panel de detalle -->
+<div class="detail-panel" id="detailPanel">
+  <div class="detail-card" id="detailCard">
+    <!-- generado por JS -->
+  </div>
+</div>
+
+<div class="page-tabs-nav">
+  <button class="page-tab active" onclick="pageTab('elementos',this)">📖 Los Elementos</button>
+  <button class="page-tab" onclick="pageTab('transicion',this)">🔄 Transición Epistemológica</button>
+</div>
+
+<div class="page-pane active" id="page-elementos">
+<!-- Los Elementos de Euclides -->
+<div class="elementos-section">
+  <div class="section-header">
+    <span class="section-icon">📖</span>
+    <div>
+      <div class="section-title">Los Elementos de Euclides</div>
+      <div class="section-sub">El primer sistema axiomático-deductivo de la historia (c. 300 a.C.)</div>
+    </div>
+  </div>
+
+  <!-- Pestañas -->
+  <div class="elem-tabs">
+    <button class="elem-tab active" onclick="switchElemTab('postulados',this)">Los 5 Postulados</button>
+    <button class="elem-tab" onclick="switchElemTab('nociones-comunes',this)">Nociones Comunes y Estructura</button>
+    <button class="elem-tab" onclick="switchElemTab('libros',this)">Los 13 Libros</button>
+    <button class="elem-tab" onclick="switchElemTab('pedagogia',this)">Recurso Pedagógico</button>
+  </div>
+
+  <!-- Pestaña 1: Los 5 Postulados -->
+  <div class="elem-pane active" id="pane-postulados">
+    <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gray-400);margin-bottom:.85rem;">Los 5 Postulados de Euclides</div>
+    <div style="display:flex;flex-direction:column;gap:.6rem;max-width:720px;">
+      <div class="post-card">
+        <div class="post-num">1</div>
+        <div class="post-content">
+          <div class="post-text">Por dos puntos diferentes pasa una sola recta.</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-num">2</div>
+        <div class="post-content">
+          <div class="post-text">Un segmento rectilíneo puede ser siempre alargado.</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-num">3</div>
+        <div class="post-content">
+          <div class="post-text">Hay una sola circunferencia con un centro y un radio dados.</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-num">4</div>
+        <div class="post-content">
+          <div class="post-text">Todos los ángulos rectos son iguales.</div>
+        </div>
+      </div>
+      <div class="post-card" style="border-color:#bfdbfe;background:var(--blue-bg);">
+        <div class="post-num special">5</div>
+        <div class="post-content">
+          <div class="post-text" style="color:#1e3a8a;">Si una recta secante corta a dos rectas formando a un lado ángulos interiores cuya suma sea menor que dos ángulos rectos, las dos rectas, suficientemente alargadas, se cortarán en ese mismo lado.</div>
+          <div class="post-note" style="color:#3b82f6;">El "5.° postulado de las paralelas" fue el más debatido de la historia. Intentar demostrarlo como consecuencia de los otros cuatro ocupó a los matemáticos 2000 años. Su negación, probada consistente en el s. XIX por Bolyai, Lobachevski y Riemann, inauguró las geometrías no euclidianas y transformó la epistemología de la matemática.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pestaña 2: Nociones Comunes y Estructura lógica -->
+  <div class="elem-pane" id="pane-nociones-comunes">
+    <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gray-400);margin-bottom:.85rem;">Las 5 Nociones Comunes (axiomas lógicos generales)</div>
+    <div style="display:flex;flex-direction:column;gap:.6rem;max-width:720px;margin-bottom:1.25rem;">
+      <div class="post-card" style="border-color:var(--green-bd);">
+        <div class="post-num" style="background:var(--green-bg);border-color:var(--green);color:#065f46;">1</div>
+        <div class="post-content"><div class="post-text">Las cosas que son iguales a una misma cosa son iguales entre sí.</div></div>
+      </div>
+      <div class="post-card" style="border-color:var(--green-bd);">
+        <div class="post-num" style="background:var(--green-bg);border-color:var(--green);color:#065f46;">2</div>
+        <div class="post-content"><div class="post-text">Si iguales son sumados a iguales, los totales son iguales.</div></div>
+      </div>
+      <div class="post-card" style="border-color:var(--green-bd);">
+        <div class="post-num" style="background:var(--green-bg);border-color:var(--green);color:#065f46;">3</div>
+        <div class="post-content"><div class="post-text">Si iguales son sustraídos de iguales, los restos son iguales.</div></div>
+      </div>
+      <div class="post-card" style="border-color:var(--green-bd);">
+        <div class="post-num" style="background:var(--green-bg);border-color:var(--green);color:#065f46;">4</div>
+        <div class="post-content"><div class="post-text">Las cosas que coinciden entre sí son iguales entre sí.</div></div>
+      </div>
+      <div class="post-card" style="border-color:var(--green-bd);">
+        <div class="post-num" style="background:var(--green-bg);border-color:var(--green);color:#065f46;">5</div>
+        <div class="post-content"><div class="post-text">El todo es mayor que la parte.</div></div>
+      </div>
+    </div>
+    <div style="background:var(--gold-bg);border:1px solid var(--gold-bd);border-radius:8px;padding:.85rem 1rem;font-size:.78rem;color:#78350f;line-height:1.65;max-width:720px;">
+      <strong style="display:block;margin-bottom:.35rem;">Estructura lógica completa de Los Elementos</strong>
+      <strong>Definiciones</strong> (23 — punto, línea, plano, círculo…) → <strong>Postulados</strong> (5 — verdades específicamente geométricas) → <strong>Nociones Comunes</strong> (5 — verdades lógicas universales) → <strong>465 proposiciones demostradas</strong> en 13 libros, cada una deducida de las anteriores. Este encadenamiento deductivo fue el modelo de rigor científico durante veinte siglos y el referente epistemológico de toda ciencia demostrativa.
+    </div>
+  </div>
+
+  <!-- Pestaña 2: Los 13 Libros -->
+  <div class="elem-pane" id="pane-libros">
+    <div class="libros-grid" id="librosGrid">
+      <!-- generado por JS -->
+    </div>
+  </div>
+
+  <!-- Pestaña 3: Recurso Pedagógico -->
+  <div class="elem-pane" id="pane-pedagogia">
+    <div class="pedagogia-grid">
+      <div class="ped-block ped-blue">
+        <span class="ped-label">¿Por qué Los Elementos en la formación docente?</span>
+        <p class="ped-text">Los Elementos constituyen el ejemplo más sofisticado y duradero de sistematización del conocimiento matemático. Comprenderlos permite al futuro docente enseñar geometría con conciencia epistemológica: saber <em>qué</em> se demuestra, <em>desde qué</em> principios y <em>por qué</em> el orden importa.</p>
+      </div>
+      <div class="ped-block ped-gold">
+        <span class="ped-label">Conexión con el currículum chileno</span>
+        <p class="ped-text">Las Bases Curriculares de Matemática (7° Básico – 4° Medio) enfatizan el razonamiento deductivo como práctica central. El método axiomático euclidiano es el referente histórico y epistemológico de este enfoque. Conocer Los Elementos permite diseñar secuencias que desarrollen argumentación y demostración desde el nivel básico.</p>
+      </div>
+      <div class="ped-block ped-green">
+        <span class="ped-label">Aportaciones al PCK del docente de Geometría</span>
+        <ul class="ped-list">
+          <li>Comprende la estructura deductiva de la geometría euclidiana como totalidad coherente.</li>
+          <li>Identifica qué teoremas del curriculum dependen del 5.° postulado y cuáles son independientes de él.</li>
+          <li>Puede contextualizar históricamente la demostración cuando la introduce en el aula.</li>
+          <li>Conoce las dificultades conceptuales que han persistido durante siglos (irracionales, geometrías no euclidianas).</li>
+        </ul>
+      </div>
+      <div class="ped-block ped-purple">
+        <span class="ped-label">Pertinencia como recurso didáctico directo</span>
+        <ul class="ped-list">
+          <li><strong>Básica:</strong> Definiciones euclidianas (punto, recta, plano) como punto de partida para la discusión conceptual.</li>
+          <li><strong>Media:</strong> Demostración del teorema de Pitágoras (Libro I, Prop. 47) siguiendo el método original.</li>
+          <li><strong>Formación docente:</strong> Análisis crítico del 5.° postulado para introducir las geometrías no euclidianas y la relatividad del espacio geométrico.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ped-nota">
+<span><strong>Nota:</strong> Los Elementos fue el libro de texto de matemáticas más utilizado durante más de 2000 años —desde el siglo III a.C. hasta finales del siglo XIX—, cuando fue desplazado por textos modernos de geometría. Es el segundo libro más editado de la historia, después de la Biblia.</span>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- /page-pane page-elementos -->
+
+<div class="page-pane" id="page-transicion">
+<!-- La gran transición epistemológica (ampliada) -->
+<div class="transition-section">
+  <div class="section-header">
+    <span class="section-icon">🔄</span>
+    <div>
+      <div class="section-title">La Gran Transición Epistemológica</div>
+      <div class="section-sub">Cómo la geometría pasó de práctica artesanal a ciencia demostrativa</div>
+    </div>
+  </div>
+  <div class="sec-tabs">
+    <button class="sec-tab active" onclick="secTab('trans','practica',this)">1 · Geometría Práctica</button>
+    <button class="sec-tab" onclick="secTab('trans','demostrativa',this)">2 · Geometría Demostrativa</button>
+    <button class="sec-tab" onclick="secTab('trans','axiomatica',this)">3 · Geometría Axiomática</button>
+    <button class="sec-tab" onclick="secTab('trans','pluralidad',this)">4 · Pluralidad Geométrica</button>
+  </div>
+
+  <div class="sec-pane active" id="trans-practica">
+    <div class="trans-card" style="max-width:720px;">
+      <div class="trans-head pre">Geometría Práctica · Pre-griega · c. 3000–600 a.C.</div>
+      <div class="trans-body">
+        <div class="trans-char"><b>Método:</b> Observación, experimentación, reglas empíricas transmitidas por oficio.</div>
+        <div class="trans-char"><b>Motivación:</b> Medir campos inundados por el Nilo, construir pirámides, calcular tributos, orientar templos.</div>
+        <div class="trans-char"><b>Tipo de justificación:</b> "Funciona en la práctica." No existe demostración, solo verificación empírica reiterada.</div>
+        <div class="trans-char"><b>Representantes:</b> Mesopotamia (tablillas cuneiformes), Egipto (Papiro Rhind), China (Jiuzhang Suanshu), India (Sulbasutras).</div>
+        <div class="trans-example">Ejemplo: Los egipcios sabían que un triángulo de lados 3-4-5 forma un ángulo recto, y lo aplicaban con cuerdas de 12 nudos para trazar esquinas perfectas. Nunca lo demostraron: lo sabían porque siempre funcionaba. El "porqué" llegaría dos mil años después con Euclides.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-pane" id="trans-demostrativa">
+    <div class="trans-card" style="max-width:720px;">
+      <div class="trans-head gre">Geometría Demostrativa · Griega · c. 600–300 a.C.</div>
+      <div class="trans-body">
+        <div class="trans-char"><b>Método:</b> Razonamiento lógico-deductivo. Nace la demostración como práctica matemática central.</div>
+        <div class="trans-char"><b>Motivación:</b> Resolver los tres problemas clásicos (duplicación del cubo, cuadratura del círculo, trisección del ángulo) y comprender <em>por qué</em> las relaciones geométricas son verdaderas.</div>
+        <div class="trans-char"><b>Tipo de justificación:</b> "Lo puedo demostrar a partir de principios que todos aceptamos." Nace la noción de prueba.</div>
+        <div class="trans-char"><b>Representantes:</b> Tales (primer teorema demostrado, c. 600 a.C.), Pitágoras, Hipócrates de Quíos, Eudoxo de Cnido.</div>
+        <div class="trans-example">Ejemplo: Tales no solo sabía que el ángulo inscrito en una semicircunferencia es recto —lo demostró con argumento. Este salto de "saber que" a "saber por qué" es el momento fundacional de la geometría como ciencia. La demostración convierte una observación en una certeza universal.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-pane" id="trans-axiomatica">
+    <div class="trans-card" style="max-width:720px;">
+      <div class="trans-head euc">Geometría Axiomática · Euclides · c. 300 a.C.</div>
+      <div class="trans-body">
+        <div class="trans-char"><b>Método:</b> Sistematización total: un conjunto mínimo de axiomas desde los cuales se deduce todo lo demás en cadena.</div>
+        <div class="trans-char"><b>Motivación:</b> Organizar coherentemente todo el conocimiento geométrico acumulado por los griegos en un sistema sin contradicción.</div>
+        <div class="trans-char"><b>Tipo de justificación:</b> Toda proposición se deduce de los axiomas mediante reglas lógicas explícitas. Nada se acepta "porque parece obvio".</div>
+        <div class="trans-char"><b>Representante:</b> Euclides de Alejandría (c. 300 a.C.), <em>Los Elementos</em>.</div>
+        <div class="trans-example">Ejemplo: A partir de solo 5 postulados y 5 nociones comunes, Euclides dedujo 465 proposiciones. La Proposición 47 del Libro I —el teorema de Pitágoras— ya no es un "hecho que funciona": es una consecuencia necesaria de los axiomas. Este modelo fue el paradigma del rigor científico durante 2000 años.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-pane" id="trans-pluralidad">
+    <div class="trans-card" style="max-width:720px;border-color:#ddd6fe;background:var(--purple-bg);">
+      <div class="trans-head" style="background:linear-gradient(135deg,#5b21b6,#7c3aed);color:white;">Pluralidad Geométrica · Siglo XIX</div>
+      <div class="trans-body">
+        <div class="trans-char"><b>Ruptura:</b> El 5.° postulado resulta ser independiente de los otros cuatro: existen geometrías sin él, igualmente consistentes.</div>
+        <div class="trans-char"><b>Consecuencia epistemológica:</b> Los axiomas no son "verdades evidentes de la razón" (Kant), sino <em>elecciones</em> que definen un sistema. La geometría euclidiana es un caso particular.</div>
+        <div class="trans-char"><b>Unificación:</b> Klein (Programa de Erlangen, 1872) clasifica todas las geometrías por sus grupos de transformación, convirtiendo la pluralidad en una estructura coherente.</div>
+        <div class="trans-char"><b>Representantes:</b> Gauss, Bolyai, Lobachevski (geometría hiperbólica); Riemann (geometría elíptica y espacios curvos); Klein (Erlangen, 1872).</div>
+        <div class="trans-example" style="border-color:#c4b5fd;">Consecuencia para la enseñanza: la geometría euclidiana no se enseña porque sea "la única verdad geométrica", sino porque es el modelo más adecuado a la experiencia cotidiana a escalas humanas. Este matiz epistemológico es parte del horizonte matemático (HCK) que todo docente de geometría debería poseer.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /page-pane page-transicion -->
+
+<script>
+const ERAS = {
+  prehelena:    { label: 'Antigüedad',          sublabel: 'hasta c. 600 a.C.', color: '#b45309', icon: '🏺',
+                  desc: 'Geometría práctica y empírica: Egipto, Mesopotamia, China e India aplican relaciones geométricas a la construcción, la agrimensura y la astronomía, sin demostraciones formales. Corresponde al Nivel 1 de Van Hiele (Visualización).' },
+  griega:       { label: 'Grecia Clásica',      sublabel: 'c. 600–300 a.C.',  color: '#1d4ed8', icon: '🏛️',
+                  desc: 'Nace la geometría deductiva: Tales introduce la demostración lógica, Pitágoras funda el rigor numérico, Platón eleva la matemática a forma del conocimiento puro y Eudoxo construye la teoría de proporciones. Niveles Van Hiele 2–3.' },
+  helenismo:    { label: 'Período Helenístico', sublabel: 'c. 300 a.C.–s. VII d.C.', color: '#92400e', icon: '📐',
+                  desc: 'Euclides sistematiza los Elementos (c. 300 a.C.), el canon axiómatico de la geometría durante 20 siglos. Arquímedes aproxima π, Apolonio estudia las cónicas y Herón formaliza la geometría práctica. Nivel Van Hiele 4.' },
+  moderna:      { label: 'Edad Moderna',        sublabel: 'ss. IX–XVIII d.C.',  color: '#065f46', icon: '✒️',
+                  desc: 'Al-Khwarizmi y Omar Khayyam desarrollan el álgebra geométrica en el mundo islámico. Descartes fusiona álgebra y geometría con las coordenadas cartesianas (1637). Euler unifica la geometría con el análisis y funda la topología (V − A + C = 2). Nace la geometría analítica moderna.' },
+  contemporanea:{ label: 'Época Contemporánea', sublabel: 'ss. XIX–XX',         color: '#5b21b6', icon: '🔬',
+                  desc: 'Gauss, Bolyai y Lobachevski revolucionan la geometría con sistemas no euclidianos. Riemann generaliza el espacio curvo. Klein unifica geometrías con el Programa de Erlangen. Van Hiele propone su modelo de niveles de razonamiento geométrico (1957). Duval analiza el papel de los registros semióticos en la comprensión geométrica (1998).' },
+};
+
+// MKT type labels
+const MKT_LABELS = {
+  KCC:  { cls: 'mkt-kcc', txt: 'KCC · Currículo' },
+  KCS:  { cls: 'mkt-kcs', txt: 'KCS · Estudiantes' },
+  KCT:  { cls: 'mkt-kct', txt: 'KCT · Enseñanza' },
+  SCK:  { cls: 'mkt-sck', txt: 'SCK · Conocimiento especializado' },
+  HCK:  { cls: 'mkt-hck', txt: 'HCK · Horizonte matemático' },
+};
+
+const MATH = [
+  {
+    id: 'prehistoria', name: 'Prehistoria', dates: 'c. 30.000–3.000 a.C.', era: 'prehelena', icon: '🏺',
+    mkt: ['KCC','HCK'],
+    reflection: '¿Cómo relacionarías la geometría ornamental prehistórica con las actividades de simetría y patrones del curriculum actual?',
+    location: 'Europa y Asia', brief: 'Orígenes geométricos más primitivos de la humanidad, anteriores a la escritura.',
+    context: `Los orígenes de la Geometría son más antiguos que el arte de la escritura. Heródoto y Aristóteles no querían arriesgarse a situar los orígenes de la Geometría en una época anterior a la de la civilización egipcia, pero está claro que la geometría en la que ellos pensaban tenía sus raíces en una antigüedad mucho mayor.
+
+Los dibujos y diseños en la alfarería, la cestería y los tejidos del hombre del neolítico revelan un interés en las relaciones espaciales que prepararon el camino a la geometría: muestran ejemplos de congruencias y simetrías que son, en esencia, partes de la geometría elemental.
+
+No hay documentos disponibles de la época prehistórica, por lo que es imposible seguir la pista a la evolución de la matemática de un diseño concreto a un teorema conocido.`,
+    contributions: [
+      'Patrones de congruencia y simetría en alfarería neolítica',
+      'Diseños regulares en cestería y tejidos (geometría ornamental)',
+      'Primeras intuiciones sobre formas geométricas elementales',
+      'Geometría implícita en construcciones megalíticas (Stonehenge, dólmenes)',
+      'Sentido espacial previo a toda formalización'
+    ],
+    teaching: `La geometría prehistórica nos recuerda que esta disciplina nació de necesidades humanas concretas: decorar, construir, medir. Para el aula, esta perspectiva permite introducir la geometría desde contextos culturales: cerámica, tejidos, patrones, arte. La simetría y la congruencia tienen raíces prehistóricas que los estudiantes pueden explorar con actividades de diseño y construcción. La pregunta "¿cuándo nació la geometría?" abre una discusión epistemológica poderosa.`
+  },
+  {
+    id: 'mesopotamia', name: 'Mesopotamia', dates: 'c. 3.000–500 a.C.', era: 'prehelena', icon: '📜',
+    mkt: ['KCC','KCS'],
+    reflection: '¿Cómo usarías la Tablilla Plimpton 322 para motivar el estudio de ternas pitagóricas con contexto histórico antes de enunciar el teorema?',
+    location: 'Babilonia, Susa',  brief: 'Geometría práctica aplicada a la administración de campos y la construcción.',
+    context: `En 1936 se desenterró una colección de tablillas procedentes de Susa, a unos 300 km al este de Babilonia, en las que se comparan las áreas y cuadrados de los lados de los polígonos regulares de 3, 4, 5, 6 y 7 lados.
+
+La más famosa de las tablillas mesopotámicas es la Plimpton 322 (Universidad de Columbia), en la que aparece la primera relación de ternas pitagóricas conocida: tríos (a, b, c) de números naturales que cumplen a² + b² = c².
+
+Los matemáticos babilonios aproximaban π por 3, aunque en las tablillas de Susa aparece la razón más precisa del perímetro del hexágono regular a la circunferencia circunscrita: 3 + 1/8 ≈ 3,125.
+
+Dentro de la cultura mesopotámica ya sabían que un ángulo inscrito en una semicircunferencia es recto, cosa que no conocían los egipcios.`,
+    contributions: [
+      'Plimpton 322: primer catálogo de ternas pitagóricas conocido',
+      'Ángulo inscrito en una semicircunferencia es recto (anterior a Tales)',
+      'Cálculo de áreas de polígonos y campos irregulares',
+      'Aproximación de π ≈ 3 (o 3⅛ en tablillas de Susa)',
+      'Resolución de problemas de proporcionalidad en triángulos',
+      'Tablilla de Bagdad: triángulo (60, 45, 75) subdividido con semejanza'
+    ],
+    teaching: `La geometría mesopotámica era eminentemente práctica: medir campos, calcular cosechas, resolver problemas de construcción. Para el aula, esta perspectiva permite conectar la geometría con la vida cotidiana. El trabajo con ternas pitagóricas puede iniciarse desde problemas concretos históricos antes de llegar a la abstracción del teorema general. La tablilla Plimpton 322 es un recurso poderoso para motivar el estudio de los números pitagóricos con contexto histórico.`
+  },
+  {
+    id: 'egipto', name: 'Egipto', dates: 'c. 3.000–300 a.C.', era: 'prehelena', icon: '🔺',
+    mkt: ['KCT','KCS'],
+    reflection: '¿Qué actividad de reconfiguración (reordenamiento de piezas) podrías diseñar inspirándote en el método egipcio del octógono para aproximar el área del círculo?',
+    location: 'Valle del Nilo', brief: 'Geometría aplicada a la construcción de pirámides, medición de campos y cálculo de volúmenes.',
+    context: `Heródoto sostenía que la geometría se había originado en Egipto, porque creía que dicha materia había surgido a partir de la necesidad práctica de volver a trazar las lindes de las tierras después de la inundación anual del valle del Nilo.
+
+El más antiguo de los manuscritos egipcios conocidos lo escribió hacia el año 1700 a.C. un sacerdote llamado Ahmes. Se conserva en el Museo Británico y se conoce como "Papiro de Ahmes" o "Papiro Rhind". Contiene 84 problemas con sus respuestas, que tratan cuestiones aritméticas y de medida de figuras geométricas.
+
+El "Papiro de Moscú" (~1890 a.C.) contiene 25 problemas. El más notable (problema 14) da una fórmula correcta para el volumen del tronco de pirámide cuadrangular: V = h(t² + bt + b²)/3. Un logro matemático extraordinario.`,
+    contributions: [
+      'Papiro de Rhind (c. 1700 a.C.): 84 problemas de geometría aplicada',
+      'Área del triángulo isósceles = (base/2) × altura',
+      'Triángulo 3-4-5 para trazar ángulos rectos en terrenos (cuerda de 12 nudos)',
+      'Área del círculo ≈ (8d/9)² mediante aproximación por octógono',
+      'Papiro de Moscú: fórmula del volumen del tronco de pirámide',
+      'Ingeniería geométrica aplicada a la construcción de pirámides'
+    ],
+    teaching: `El Papiro de Rhind y el Papiro de Moscú son recursos históricos extraordinarios para el aula. Permiten trabajar con "problemas reales" de la antigüedad: ¿cómo calculaban los egipcios el área de un campo circular? ¿Cómo construían un ángulo recto con una cuerda de 12 nudos? La cuerda de 12 nudos (triángulo 3-4-5) es una actividad manipulativa excelente para introducir el teorema de Pitágoras desde su uso histórico práctico, antes de la demostración formal.`
+  },
+  {
+    id: 'tales', name: 'Tales de Mileto', dates: 'c. 640–550 a.C.', era: 'griega', icon: '⭐',
+    mkt: ['KCT','SCK'],
+    reflection: 'Tales pasó de "saber que" a "saber por qué". ¿Cómo diseñarías una secuencia de preguntas para guiar a tus estudiantes en ese mismo tránsito al abordar proporcionalidad en triángulos semejantes?',
+    location: 'Mileto (Asia Menor)', brief: 'Primer matemático que intentó demostrar resultados geométricos mediante razonamiento lógico.',
+    context: `Tales de Mileto es considerado el primer matemático en sentido moderno. Estadista, comerciante, ingeniero, astrónomo, filósofo y matemático, era ya en la antigüedad uno de los siete sabios. Pasó algún tiempo en Egipto, donde se familiarizó con la astronomía y las matemáticas egipcias.
+
+El historiador Herodoto relata la predicción por Tales de un eclipse de sol ocurrido en el año 585 a.C.
+
+La proposición que conocemos como teorema de Tales —el ángulo inscrito en una semicircunferencia es recto— muy bien la pudo aprender Tales durante sus viajes a Babilonia. Pero la tradición le atribuye algún tipo de demostración de este teorema, lo que marca un salto cualitativo enorme respecto al saber babilónico y egipcio: pasar de "saber que algo es verdad" a "poder demostrar por qué lo es".`,
+    contributions: [
+      'El ángulo inscrito en una semicircunferencia es recto (Teorema de Tales)',
+      'Todo círculo queda dividido en dos partes iguales por un diámetro',
+      'Los ángulos de la base de un triángulo isósceles son iguales',
+      'Los ángulos opuestos por el vértice (ángulos verticales) son iguales',
+      'Si dos triángulos tienen dos ángulos y un lado iguales, son congruentes',
+      'Midió la altura de pirámides usando proporcionalidad y sombras',
+      'Predijo el eclipse solar del 585 a.C.'
+    ],
+    teaching: `Tales representa el primer paso de la geometría práctica hacia la geometría demostrativa. Para la enseñanza, su historia muestra que el PORQUÉ es tan importante como el QUÉ. La medición de pirámides con sombras es un ejemplo poderoso de proporcionalidad aplicada —ideal para introducir el teorema de Tales (proporcionalidad) con contexto histórico antes de la demostración formal. La anécdota del eclipse muestra la potencia predictiva del razonamiento matemático.`
+  },
+  {
+    id: 'pitagoras', name: 'Pitágoras de Samos', dates: 'c. 572–497 a.C.', era: 'griega', icon: '📐',
+    mkt: ['SCK','KCS'],
+    reflection: 'La "crisis de los irracionales" fue una crisis de creencias, no solo matemática. ¿Cómo usarías este episodio histórico para preparar a tus estudiantes para descubrir que √2 no es racional sin que lo vean como una amenaza?',
+    location: 'Samos, Crotona (Italia)', brief: 'Fundó la primera escuela matemática organizada. Su teorema es el más conocido de la historia.',
+    context: `Pitágoras fundó en Crotona (sur de Italia) una hermandad filosófico-religiosa: la escuela pitagórica. Sus miembros creían que "el número es el principio de todas las cosas". Los descubrimientos de la escuela eran colectivos y se atribuían todos a Pitágoras.
+
+Una de las crisis más profundas de la historia de la matemática provino de la propia escuela: el descubrimiento de los números irracionales. La tradición relata que Hipaso de Metaponto demostró que √2 no es racional —la diagonal del cuadrado de lado 1 no puede expresarse como cociente de enteros. Esto contravenía el dogma pitagórico de que "todo es número" (entero). Se dice que Hipaso fue arrojado al mar por revelar este secreto.
+
+Esta "crisis de los irracionales" fue uno de los motores más poderosos del desarrollo matemático griego posterior.`,
+    contributions: [
+      'Teorema de Pitágoras: en todo triángulo rectángulo, a² + b² = c² (primera demostración general)',
+      'Descubrimiento de los números irracionales (√2 como diagonal del cuadrado unitario)',
+      'Números perfectos, amigables y figurados',
+      'Construcción de los cinco sólidos regulares (sólidos pitagóricos)',
+      'Proporciones musicales y su relación con la geometría',
+      'Primer sistema de clasificación de poliedros regulares'
+    ],
+    teaching: `El teorema de Pitágoras es el más conocido de la geometría. Su historia pedagógica es rica: los estudiantes lo memorizan antes de comprenderlo. Usar la demostración visual por reordenamiento de cuadrados (como la que usaban los pitagóricos) antes de la fórmula simbólica genera comprensión real. La crisis de los irracionales es un ejemplo poderoso de cómo las matemáticas avanzan mediante crisis: una creencia fundamental resultó falsa y eso impulsó nuevas matemáticas (la teoría de proporciones de Eudoxo).`
+  },
+  {
+    id: 'hipocrates', name: 'Hipócrates de Quíos', dates: 'c. 470–410 a.C.', era: 'griega', icon: '🌙',
+    mkt: ['HCK','SCK'],
+    reflection: 'Los tres problemas clásicos irresolubles enseñan que la imposibilidad también es un resultado matemático. ¿Cómo usarías esta idea para validar el esfuerzo de los estudiantes cuando un problema no tiene solución?',
+    location: 'Quíos, Atenas', brief: 'Escribió el primer tratado sistemático de geometría. Demostró la cuadratura de las lúnulas.',
+    context: `Hipócrates de Quíos (no confundir con Hipócrates el médico) escribió el primer tratado sistemático de geometría anterior a los Elementos. Fue el primero en reducir el problema de la duplicación del cubo a encontrar dos medias proporcionales entre una longitud y su doble.
+
+Su contribución más famosa es la cuadratura de las lúnulas: demostró que ciertas regiones con forma de lúnula (intersección de dos semicírculos) tienen exactamente la misma área que ciertos triángulos rectángulos.
+
+Esto lo llevó a creer (erróneamente) que había resuelto el problema de la cuadratura del círculo, uno de los tres grandes problemas clásicos. El círculo no pudo ser "cuadrado" con regla y compás —fue demostrado imposible recién en 1882 (Lindemann).`,
+    contributions: [
+      'Primer tratado sistemático de geometría (anterior a los Elementos de Euclides)',
+      'Las lúnulas de Hipócrates: cuadratura exacta de ciertas figuras curvilíneas',
+      'Reducción del problema de duplicación del cubo a medias proporcionales',
+      'Propiedades sobre círculos que influyeron en el Libro III de los Elementos',
+      'Uso del método de reducción (reductio ad absurdum)'
+    ],
+    teaching: `Las lúnulas de Hipócrates son un ejemplo fascinante para el aula: una figura limitada por arcos de círculo tiene exactamente el mismo área que un triángulo. Este resultado desafía la intuición de los estudiantes. Además, los "tres problemas clásicos irresolubles" (duplicación del cubo, cuadratura del círculo, trisección del ángulo) son una herramienta poderosa para enseñar que la imposibilidad también es un resultado matemático válido —y que la búsqueda de soluciones imposibles generó enormes avances.`
+  },
+  {
+    id: 'eudoxo', name: 'Eudoxo de Cnido', dates: 'c. 408–355 a.C.', era: 'griega', icon: '∞',
+    mkt: ['SCK','KCT'],
+    reflection: 'El método de exhaución conecta la geometría euclidiana con el cálculo integral. ¿En qué nivel del curriculum chileno puedes hacer explícita esta conexión? ¿Qué conocimiento del horizonte matemático (HCK) necesitas para ello?',
+    location: 'Cnido (Asia Menor), Atenas', brief: 'Creó el método de exhaución y la primera teoría rigurosa de las proporciones para los irracionales.',
+    context: `Eudoxo de Cnido es considerado el matemático más importante entre Tales y Euclides. Estudió en la Academia de Platón. Sus dos grandes contribuciones son la teoría de las proporciones y el método de exhaución.
+
+La teoría de las proporciones (Libro V de los Elementos) permitió tratar rigurosamente las magnitudes irracionales, resolviendo la crisis provocada por el descubrimiento pitagórico de √2. Su definición de "igualdad de razones" es matemáticamente equivalente a la definición moderna de número real (corte de Dedekind, 1872).
+
+El método de exhaución permite calcular áreas y volúmenes de figuras curvilíneas mediante aproximaciones con polígonos. Fue perfeccionado por Arquímedes y es precursor directo del cálculo integral de Newton y Leibniz (siglo XVII).`,
+    contributions: [
+      'Método de exhaución: precursor del cálculo integral (aproximación por polígonos)',
+      'Teoría de proporciones (Libro V de los Elementos): trata rigurosamente los irracionales',
+      'Demostración de que el volumen de una pirámide = (1/3) × base × altura',
+      'Demostración de que las áreas de los círculos son como los cuadrados de sus diámetros',
+      'Modelo astronómico de esferas homocéntricas'
+    ],
+    teaching: `El método de exhaución de Eudoxo muestra que la idea de aproximarse a una cantidad mediante valores sucesivos tiene 2400 años de antigüedad. Para el aula, esto conecta la geometría euclidiana con el cálculo integral: inscribir polígonos con más y más lados para aproximar el área del círculo es una actividad visualmente poderosa. También muestra cómo una crisis matemática (los irracionales) genera avances: la teoría de proporciones fue la respuesta rigurosa a la crisis pitagórica.`
+  },
+  {
+    id: 'euclides', name: 'Euclides de Alejandría', dates: 'c. 330–275 a.C.', era: 'helenismo', icon: '📖',
+    mkt: ['KCC','SCK','HCK'],
+    reflection: '"No hay camino real a la geometría." ¿Qué implica este principio para la enseñanza de la demostración formal en enseñanza media? ¿Qué lugar ocupa la axiomática euclidiana en el curriculum actual de 3.° y 4.° medio?',
+    location: 'Alejandría, Egipto', brief: 'Autor de los Elementos, la obra matemática más influyente de la historia. Creó el primer sistema axiomático-deductivo.',
+    context: `La ciudad de Alejandría, en el delta del Nilo, era el lugar de reunión de griegos, árabes y judíos. Allí se conservó, en la gran Biblioteca, lo más extraordinario de la filosofía griega. Fue aquí donde Ptolomeo creó la Biblioteca y fundó la Universidad, entre cuyos primeros maestros se encontraba Euclides en torno al año 300 a.C.
+
+Se nos ha transmitido la imagen de un hombre genial, modesto y escrupulosamente honrado, siempre dado a reconocer el trabajo original de otros.
+
+Cuando un discípulo le preguntó al aprender el primer teorema "¿qué ganaré aprendiendo estas cosas?", Euclides llamó a un esclavo y dijo: "Dale tres monedas, puesto que debe sacar algún beneficio de lo que aprende."
+
+Cuando el príncipe Ptolomeo le preguntó si había una manera corta y fácil de aprender geometría, Euclides contestó: "Oh, príncipe, no hay camino real que conduzca a la geometría." Durante más de treinta años enseñó en la Universidad Ptolemaica de Alejandría. Sus discípulos más ilustres fueron Arquímedes y Apolonio de Perga.`,
+    contributions: [
+      'Los Elementos: 13 libros, ~465 proposiciones, primer sistema axiomático-deductivo de la historia',
+      '23 definiciones + 5 postulados + 5 nociones comunes = base de toda la geometría euclidiana',
+      'Síntesis y organización de todo el conocimiento geométrico griego hasta su época',
+      'Modelo de rigor deductivo que fue paradigma científico durante 2000 años',
+      'Los Elementos: segundo libro más editado de la historia (después de la Biblia)',
+      'Discípulos: Arquímedes de Siracusa y Apolonio de Perga'
+    ],
+    teaching: `Los Elementos de Euclides son el ejemplo más poderoso de sistematización del conocimiento matemático. Para la formación docente, comprender su estructura axiomática (definiciones → postulados → proposiciones demostradas) permite enseñar el razonamiento deductivo como una práctica, no solo como un contenido. La anécdota del "camino real" es ideal para reflexionar sobre la naturaleza del aprendizaje matemático: no hay atajos, pero hay caminos fascinantes. El 5.° postulado, el más polémico, dio origen 2000 años después a las geometrías no euclidianas.`
+  },
+  {
+    id: 'arquimedes', name: 'Arquímedes de Siracusa', dates: 'c. 287–212 a.C.', era: 'helenismo', icon: '⚙️',
+    mkt: ['SCK','KCT'],
+    reflection: 'Arquímedes acotó π usando polígonos de 96 lados. ¿Cómo adaptarías este método para una actividad de 5.° o 6.° básico usando polígonos de 6 y 12 lados? ¿Qué tipo de conocimiento MKT pone en juego?',
+    location: 'Siracusa, Sicilia', brief: 'El mayor matemático de la antigüedad. Calculó π con gran precisión y estableció fórmulas de área y volumen.',
+    context: `Arquímedes es considerado el mayor matemático de la antigüedad y uno de los más grandes de todos los tiempos. Estudió en Alejandría, donde fue discípulo de la escuela euclidiana.
+
+La anécdota más famosa es la del ¡Eureka!: el rey Hierón le encargó determinar si su corona era de oro puro. Mientras se sumergía en el baño, Arquímedes notó que el agua desplazada dependía del volumen de su cuerpo. Corrió desnudo por las calles de Siracusa gritando "¡Eureka!" ("¡Lo encontré!").
+
+Murió durante la conquista romana de Siracusa (212 a.C.). Cuando un soldado romano entró a interrumpirle mientras trabajaba en un diagrama geométrico, Arquímedes respondió: "No molestes mis círculos." El soldado lo mató, ignorando la orden del general romano de que Arquímedes no fuera dañado.`,
+    contributions: [
+      'Demostración de que el área del círculo = π r²',
+      'Acotación de π: 3 + 10/71 < π < 3 + 1/7 (usando polígonos de 96 lados)',
+      'Volumen de la esfera = (4/3)πr³ y área de la esfera = 4πr²',
+      'El volumen del cilindro es 3/2 el de la esfera inscrita (fue su mayor orgullo)',
+      'Método de exhaución para calcular áreas de segmentos de parábola',
+      'Principio de Arquímedes: la fuerza de empuje',
+      'Tornillo de Arquímedes, palanca, catapultas de defensa'
+    ],
+    teaching: `Arquímedes muestra la unión entre matemática pura y aplicada. Para el aula, la demostración del área del círculo por exhaución (inscribiendo polígonos con más y más lados) es una actividad de visualización poderosa. Sus cotas para π (entre 3+10/71 y 3+1/7) son un ejemplo histórico de aproximación numérica rigurosa: ideal para conectar con la idea de límite. La historia del ¡Eureka! ilustra el insight en la resolución de problemas, un proceso metacognitivo valioso para los estudiantes.`
+  },
+  {
+    id: 'apolonio', name: 'Apolonio de Perga', dates: 'c. 262–190 a.C.', era: 'helenismo', icon: '🔭',
+    mkt: ['HCK','KCC'],
+    reflection: 'Las cónicas de Apolonio tardaron 1800 años en encontrar aplicación física (Kepler). ¿Cómo usarías este ejemplo para responder la pregunta "¿Para qué sirve esto?" que hacen los estudiantes en clase?',
+    location: 'Perga (Asia Menor), Alejandría', brief: 'Creó la teoría de las cónicas: elipse, parábola e hipérbola como secciones de un único cono.',
+    context: `Apolonio de Perga estudió en Alejandría y fue discípulo de la escuela euclidiana. Su obra cumbre, "Cónicas" (8 libros), estudia las curvas que se obtienen al cortar un cono circular con un plano.
+
+Los nombres "elipse", "parábola" e "hipérbola" son creaciones de Apolonio: derivan de términos griegos relacionados con el concepto de aplicación de áreas.
+
+Ptolomeo utilizó los trabajos de Apolonio para desarrollar su modelo astronómico (epiciclos). Casi 2000 años después, Kepler (1609) descubrió que las órbitas planetarias son elipses, dando a las cónicas de Apolonio una importancia física fundamental que su autor nunca imaginó.`,
+    contributions: [
+      'Las Cónicas: 8 libros que estudian elipse, parábola e hipérbola',
+      'Los nombres "elipse", "parábola" e "hipérbola" son creaciones suyas',
+      'Demostración de que las tres cónicas se obtienen de un solo cono circular',
+      'Propiedades focales de las cónicas (focos, directrices)',
+      'Base del modelo astronómico ptolemaico (epiciclos)'
+    ],
+    teaching: `Las cónicas de Apolonio conectan la geometría euclidiana con la física moderna. Para el aula, la idea de que una elipse, una parábola y una hipérbola son el mismo objeto (una sección de cono) visto desde distintos ángulos es conceptualmente poderosa. Conectar con Kepler (órbitas como elipses) y con los proyectiles (trayectorias parabólicas) muestra que la geometría griega tardó 1800 años en encontrar sus aplicaciones físicas más importantes. Un recordatorio de que la matemática "inútil" de hoy puede ser fundamental mañana.`
+  },
+  {
+    id: 'eratostenes', name: 'Eratóstenes de Cirene', dates: 'c. 276–194 a.C.', era: 'helenismo', icon: '🌍',
+    mkt: ['KCT','KCS'],
+    reflection: 'Con un palo y su sombra, Eratóstenes midió la Tierra. ¿Cómo transformas este experimento en una actividad de modelización matemática para 8.° básico o 1.° medio? ¿Qué preguntas formularías para guiar el razonamiento proporcional?',
+    location: 'Cirene, Alejandría', brief: 'Midió la circunferencia de la Tierra con un error menor al 2%, usando proporcionalidad y razonamiento geométrico.',
+    context: `Eratóstenes fue director de la Biblioteca de Alejandría. Su logro más famoso es la medición de la circunferencia de la Tierra, realizada hacia el 240 a.C.
+
+Sabía que en Siena (actual Asuán), el día del solsticio de verano, los rayos del sol caían verticalmente (el sol se reflejaba en el fondo de los pozos). El mismo día, en Alejandría, los rayos del sol formaban un ángulo de 7,2° con la vertical.
+
+Razonando: si 7,2° corresponde a la distancia Alejandría–Siena (5.000 estadios), entonces 360° corresponde a 360/7,2 × 5.000 = 250.000 estadios ≈ 39.375 km. La circunferencia real de la Tierra es 40.075 km. Error menor al 2%.`,
+    contributions: [
+      'Primera medición científica de la circunferencia de la Tierra (c. 240 a.C.)',
+      'Uso de proporcionalidad y ángulos para resolver un problema a escala planetaria',
+      'La Criba de Eratóstenes: método para encontrar números primos',
+      'Trabajos en astronomía, geografía y cronología matemática',
+      'Director de la Biblioteca de Alejandría durante décadas'
+    ],
+    teaching: `La medición de la circunferencia de la Tierra es el ejemplo más poderoso de pensamiento geométrico aplicado de la antigüedad. Para el aula, reproducir el razonamiento de Eratóstenes (un palo, su sombra, la distancia entre dos ciudades) es una actividad que conecta proporcionalidad, ángulos y razonamiento científico. Muestra que con herramientas simples y razonamiento preciso, se pueden responder preguntas enormes. Es una actividad ideal para trabajar modelización matemática en el curriculum escolar.`
+  },
+
+  /* ── PERÍODO HELENÍSTICO (continúa) ── */
+  {
+    id: 'heron', name: 'Herón de Alejandría', dates: 'c. 10–70 d.C.', era: 'helenismo', icon: '⚙️',
+    mkt: ['KCT','KCS'],
+    reflection: '¿Cómo la fórmula de Herón conecta el Área con el Perímetro de un triángulo? ¿Qué conocimiento previo necesita el estudiante para derivarla? ¿Qué tipo de error cometen al aplicarla a triángulos muy obtusángulos?',
+    summary: 'Matemático e ingeniero que sintetizó el saber geométrico práctico. Su fórmula para el área de un triángulo en función de sus lados sigue siendo fundamental en el currículo escolar.',
+    contrib: [
+      'Fórmula de Herón: A = √[s(s−a)(s−b)(s−c)], donde s es el semiperímetro',
+      'Métodos de aproximación de raíces cuadradas',
+      'Mecánica: principio de camino mínimo (reflexión de la luz)',
+      'Geodesia y agrimensura: conectó geometría euclidiana con aplicación directa'
+    ],
+    teaching: `La fórmula de Herón es un caso de conocimiento especializado del contenido (SCK): un profesor de secundaria no basta con aplicarla, debe comprender por qué es algebraicamente equivalente a la fórmula base (½·base·altura) y en qué condiciones numéricas puede inducir errores de redondeo. La derivación de la fórmula —accesible a nivel universitario— es una oportunidad de conectar la geometría euclidiana con el álgebra, trabajando el registro figural y el simbólico de Duval simultáneamente.`
+  },
+
+  /* ── EDAD MODERNA ── */
+  {
+    id: 'alkhwarizmi', name: 'Al-Khwarizmi', dates: 'c. 780–850 d.C.', era: 'moderna', icon: '✒️',
+    mkt: ['HCK','KCC'],
+    reflection: '¿En qué medida el álgebra de Al-Khwarizmi es una geometría "disfrazada"? ¿Cómo podría esto usarse para motivar el paso del lenguaje geométrico al algebraico en el aula?',
+    summary: 'Matemático persa de la Casa de la Sabiduría de Bagdad. Su tratado <em>Al-Kitāb al-mukhtasar fī ḥisāb al-jabr wa-l-muqābala</em> fundó el álgebra como disciplina y de su nombre deriva la palabra "algoritmo".',
+    contrib: [
+      'Sistematización del álgebra mediante justificaciones geométricas (completar el cuadrado)',
+      'Resolución geométrica de ecuaciones de segundo grado',
+      'Transmisión del sistema de numeración indio (base 10) al mundo islámico y europeo',
+      'Puente entre la geometría griega y el álgebra simbólica moderna'
+    ],
+    teaching: `Al-Khwarizmi completaba el cuadrado usando cortes de área: una ecuación como x² + 10x = 39 se resolvía dibujando un cuadrado y cuatro rectángulos. Este enfoque ilustra el registro figural de Duval como base del registro simbólico. Para el futuro profesor es un recordatorio de que el álgebra tiene raíces geométricas profundas, lo que permite diseñar actividades de "álgebra con fichas de área" que reducen la abstracción inicial para estudiantes de enseñanza media (KCT).`
+  },
+  {
+    id: 'khayyam', name: 'Omar Khayyam', dates: '1048–1131 d.C.', era: 'moderna', icon: '🌙',
+    mkt: ['HCK','SCK'],
+    reflection: '¿Cómo clasificaría el modelo Van Hiele el trabajo de Khayyam sobre el quinto postulado? ¿Qué implicaría para un estudiante de secundaria comprender que ese postulado estuvo en disputa durante 2 000 años?',
+    summary: 'Matemático, astrónomo y poeta persa. Resolvió ecuaciones cúbicas mediante intersecciones de secciones cónicas e intentó —sin lograrlo— demostrar el quinto postulado de Euclides, anticipando la geometría no euclidiana.',
+    contrib: [
+      'Clasificación de ecuaciones cúbicas y solución mediante cónicas (álgebra geométrica)',
+      'Primeras aproximaciones sistemáticas al postulado paralelas de Euclides',
+      'Reforma del calendario jalali (precisión de 365.2422 días)',
+      'Trabajo precursor de la geometría no euclidiana (s. XIX)'
+    ],
+    teaching: `El intento de Khayyam de demostrar el quinto postulado revela que incluso los grandes matemáticos operan dentro de sus paradigmas culturales. Para el aula, este episodio tiene valor epistemológico: muestra que la certeza matemática también evoluciona. Según el principio de recapitulación de De Guzmán, la dificultad que experimentan los estudiantes para aceptar geometrías alternativas recapitula el debate de 2 000 años entre matemáticos. El docente que conoce esta historia puede anticipar y validar esa dificultad (KCS).`
+  },
+  {
+    id: 'descartes', name: 'René Descartes', dates: '1596–1650', era: 'moderna', icon: '📊',
+    mkt: ['KCC','HCK','SCK'],
+    reflection: '¿Cuándo debería un docente introducir el sistema cartesiano: antes o después de que el estudiante domine la geometría euclidiana? ¿Qué pérdida y qué ganancia conlleva cada opción? ¿Cuáles son los errores más frecuentes de los estudiantes al trazar puntos en el plano?',
+    summary: 'Filósofo y matemático francés. En su <em>La Géométrie</em> (1637, apéndice del <em>Discurso del método</em>) fusionó álgebra y geometría al introducir el sistema de coordenadas, transformando la geometría en análisis.',
+    contrib: [
+      'Geometría analítica: representación de curvas mediante ecuaciones algebraicas',
+      'Sistema de coordenadas cartesianas (eje x e y) como puente álgebra–geometría',
+      'Clasificación de curvas algebraicas por grado',
+      'Conexión con el Plano Cartesiano Dinámico (Unidad 2)'
+    ],
+    teaching: `El Sistema de Coordenadas de Descartes es el corazón del simulador "Plano Cartesiano Dinámico" de la Unidad 2. Desde la óptica MKT, el docente necesita SCK para comprender que ubicar un punto (x, y) involucra dos registros semióticos distintos (Duval): el numérico-simbólico (el par ordenado) y el gráfico-cartesiano (la posición en el plano). La confusión más frecuente de los estudiantes —invertir los ejes— refleja el paso entre registros, no un error de cálculo. Este conocimiento de los errores es KCS.`
+  },
+  {
+    id: 'euler', name: 'Leonhard Euler', dates: '1707–1783', era: 'moderna', icon: '🔢',
+    mkt: ['KCC','HCK','KCS'],
+    reflection: '¿Cómo usaría la fórmula de Euler V − A + C = 2 para diseñar una tarea de Van Hiele Nivel 3 (Deducción informal)? ¿Qué conjeturas pueden formular los estudiantes antes de demostrar formalmente?',
+    summary: 'El matemático más prolífico de la historia. Introdujo gran parte de la notación matemática moderna (π, e, i, f(x), Σ) y demostró la relación fundamental entre poliedros: V − A + C = 2, fundamento de la topología.',
+    contrib: [
+      'Fórmula de Euler para poliedros convexos: V − A + C = 2 (característica de Euler)',
+      'Fundación de la topología con el Problema de los Puentes de Königsberg (1736)',
+      'Solución al Problema de Basilea: Σ 1/n² = π²/6',
+      'Fórmula de identidad: e^(iπ) + 1 = 0'
+    ],
+    teaching: `La fórmula de Euler V − A + C = 2 es el núcleo del simulador de Poliedros (Clase 4 de la asignatura). Es un ejemplo canónico de actividad de conjetura (C04: Van Hiele N2→N3): primero los estudiantes cuentan vértices, aristas y caras de distintos poliedros y descubren la invarianza, luego intentan explicar por qué. El error más común es confundir aristas con lados de caras (doble conteo), lo que es una señal de nivel Van Hiele 1. Conocer ese error es KCS indispensable.`
+  },
+
+  /* ── ÉPOCA CONTEMPORÁNEA ── */
+  {
+    id: 'gauss-bolyai', name: 'Gauss · Bolyai · Lobachevski', dates: 'ss. XVIII–XIX', era: 'contemporanea', icon: '🌐',
+    mkt: ['HCK','KCC','SCK'],
+    reflection: '¿En qué medida el currículo escolar de geometría presenta la geometría euclidiana como única verdad posible? ¿Qué implicancias epistemológicas tiene eso para la formación matemática del estudiante?',
+    summary: 'Carl Friedrich Gauss (1777–1855), János Bolyai (1802–1860) y Nikolái Lobachevski (1792–1856) descubrieron independientemente la geometría hiperbólica, quebrando el dogma euclidiano de 2 000 años: el quinto postulado no es una verdad necesaria, sino una elección. Esta ruptura representa la mayor crisis epistemológica de la geometría.',
+    contrib: [
+      'Geometría hiperbólica: la suma de ángulos de un triángulo es estrictamente < 180°',
+      'Demostración de la independencia del postulado de las paralelas respecto de los otros cuatro',
+      'Establecimiento de que pueden coexistir múltiples geometrías internamente consistentes',
+      'Gauss (c. 1816): primer reconocimiento privado de la geometría no euclidiana, guardado por temor al escándalo',
+      'Fundamento epistemológico para la geometría diferencial y la relatividad general (Einstein, 1915)'
+    ],
+    teaching: `El descubrimiento de las geometrías no euclidianas es el ejemplo paradigmático de revolución científica en sentido kuhniano: no una corrección, sino un cambio de paradigma completo. Epistemológicamente, revela que los axiomas son supuestos, no verdades evidentes. Para el futuro profesor, esto tiene importancia en el horizonte matemático (HCK): comprender que la geometría euclidiana es un caso particular —el plano— dentro de un espectro más amplio. Esta perspectiva permite al docente contextualizar por qué el currículo escolar trabaja geometría plana: no porque sea "la" geometría, sino porque es la más accesible y la que corresponde a la experiencia cotidiana a escalas humanas.`
+  },
+  {
+    id: 'riemann', name: 'Bernhard Riemann', dates: '1826–1866', era: 'contemporanea', icon: '🌍',
+    mkt: ['HCK','SCK','KCC'],
+    reflection: '¿Cómo la idea de que el espacio puede ser curvo cuestiona las nociones primarias de "línea recta" y "plano" que se enseñan en la escuela? ¿Qué implicancias epistemológicas tiene que la Tierra no sea un plano?',
+    summary: 'Matemático alemán que generalizó radicalmente la noción de geometría: en su conferencia inaugural de Gotinga (1854), <em>Sobre las hipótesis que subyacen en la geometría</em>, propuso que el espacio mismo es un objeto geométrico que puede ser curvado. Inauguró la geometría diferencial moderna y disolvió la distinción entre geometría y física.',
+    contrib: [
+      'Geometría riemanniana: métrica variable en espacios curvos de n dimensiones (variedades)',
+      'Geometría esférica: no existen rectas paralelas, la suma de ángulos de un triángulo supera 180°',
+      'Concepto de curvatura intrínseca: una superficie "sabe" que es curva sin referencia a un espacio exterior',
+      'Base matemática de la relatividad general de Einstein: la gravedad como curvatura del espacio-tiempo',
+      'Hipótesis de Riemann (1859): distribución de los ceros de la función zeta, aún sin demostración'
+    ],
+    teaching: `La conferencia de Riemann de 1854 es uno de los grandes textos epistemológicos de la historia de las matemáticas. En ella propone que las nociones de espacio y geometría no son a priori (contra Kant), sino hipótesis empíricas. Esto conecta directamente con las "nociones primarias" del currículo: ¿qué es una recta? En un espacio esférico, las "rectas" son arcos de círculo máximo. El docente que conoce esta historia puede explicar con propiedad por qué las nociones euclidianas son modelos útiles para escalas humanas, no verdades absolutas. Esto fortalece la honestidad epistemológica del aula (KCC: conocimiento del currículo como sistema de elecciones, no de certezas).`
+  },
+  {
+    id: 'klein', name: 'Felix Klein', dates: '1849–1925', era: 'contemporanea', icon: '🔷',
+    mkt: ['HCK','KCC','SCK'],
+    reflection: '¿Qué propiedad geométrica se conserva bajo una traslación? ¿Y bajo una homotecia? ¿Bajo una proyección? Ordenar estas respuestas es hacer el Programa de Erlangen. ¿En qué punto del currículo escolar aparece implícitamente esta idea?',
+    summary: 'Matemático alemán que resolvió el caos producido por la proliferación de geometrías no euclidianas con una idea unificadora genial: el <em>Programa de Erlangen</em> (1872). Toda geometría puede definirse por el grupo de transformaciones que preserva sus propiedades invariantes. Con esta clave, la geometría euclidiana, la afín, la proyectiva, la hiperbólica y la esférica quedan clasificadas en una estructura coherente.',
+    contrib: [
+      'Programa de Erlangen (1872): cada geometría = grupo de transformaciones + sus invariantes',
+      'Geometría euclidiana: isometrías (traslación, rotación, reflexión) — invariante: distancia y ángulo',
+      'Geometría afín: transformaciones afines — invariante: paralelismo y razón de segmentos',
+      'Geometría proyectiva: proyecciones — invariante: razón doble',
+      'Geometría hiperbólica y esférica: integradas en el mismo esquema clasificatorio',
+      'Unificación epistemológica de la pluralidad geométrica inaugurada por Gauss, Bolyai, Lobachevski y Riemann'
+    ],
+    teaching: `El Programa de Erlangen tiene consecuencias epistemológicas y curriculares directas. Epistemológicamente, clausura la crisis de los siglos XVIII–XIX: la multiplicidad de geometrías no es un problema, sino una riqueza clasificable. Curricularmente, las transformaciones geométricas (isometrías, homotecia) que aparecen en las Bases Curriculares chilenas son exactamente los grupos del Programa de Erlangen, aunque nunca se nombren así. El docente que conoce este trasfondo comprende la geometría escolar como un sistema coherente y puede articular sus ejes con mayor profundidad (HCK). Klein también defendió que la intuición geométrica debe preceder a la formalización axiomática: una posición pedagógica que anticipa los debates actuales sobre la secuencia de enseñanza de la geometría.`
+  }
+];
+
+const LIBROS = [
+  { n: 'I',    cont: 'Del punto hasta el teorema de Pitágoras', ref: 'Tales, Pitágoras' },
+  { n: 'II',   cont: 'Álgebra geométrica (identidades como áreas)', ref: 'Pitágoras' },
+  { n: 'III',  cont: 'Teoría del círculo', ref: 'Hipócrates' },
+  { n: 'IV',   cont: 'Polígonos regulares inscritos y circunscritos', ref: 'Hipócrates' },
+  { n: 'V',    cont: 'Teoría de las proporciones (magnitudes irracionales)', ref: 'Eudoxo' },
+  { n: 'VI',   cont: 'Proporciones aplicadas a la planimetría', ref: 'Eudoxo, Pitágoras' },
+  { n: 'VII',  cont: 'Teoría de la divisibilidad, números primos', ref: 'Pitágoras' },
+  { n: 'VIII', cont: 'Números cuadrados y cúbicos, series geométricas', ref: 'Pitágoras' },
+  { n: 'IX',   cont: 'Teoría de lo par y lo impar', ref: 'Pitágoras' },
+  { n: 'X',    cont: 'Clases de irracionales cuadráticos. Anexión de áreas', ref: 'Eudoxo, Teeteto' },
+  { n: 'XI',   cont: 'Estereometría elemental (geometría del espacio)', ref: 'Pitágoras' },
+  { n: 'XII',  cont: 'Método de exhaución: pirámide, cono, esfera', ref: 'Hipócrates, Eudoxo' },
+  { n: 'XIII', cont: 'Poliedros regulares (sólidos platónicos)', ref: 'Apolonio, Pitágoras' },
+];
+
+// ── Renderizar timeline ──
+let currentEra = 'prehelena';
+
+function switchEra(era) {
+  currentEra = era;
+
+  // Actualizar botones
+  document.querySelectorAll('.era-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.era === era);
+  });
+
+  // Actualizar descripción
+  document.getElementById('eraDescStrip').innerHTML =
+    `<strong>${ERAS[era].icon} ${ERAS[era].label}</strong> — ${ERAS[era].desc}`;
+
+  // Cerrar detalle al cambiar era
+  if (currentId) {
+    currentId = null;
+    document.getElementById('detailPanel').classList.remove('open');
+  }
+
+  renderTimeline();
+}
+
+function renderTimeline() {
+  const tl = document.getElementById('timeline');
+  tl.querySelectorAll('.era-zone').forEach(n => n.remove());
+
+  const maths = MATH.filter(m => m.era === currentEra);
+  const zone = document.createElement('div');
+  zone.className = 'era-zone';
+
+  const lbl = document.createElement('div');
+  lbl.className = 'era-zone-label';
+  lbl.textContent = `${ERAS[currentEra].icon}  ${ERAS[currentEra].label}`;
+  zone.appendChild(lbl);
+
+  maths.forEach(m => {
+    const node = document.createElement('div');
+    node.className = 'tl-node';
+    node.dataset.id = m.id;
+    node.dataset.era = m.era;
+    node.innerHTML = `
+      <div class="tl-name">${m.name}</div>
+      <div class="tl-dates">${m.dates}</div>
+      <div class="tl-icon-wrap">${m.icon}</div>
+    `;
+    node.addEventListener('click', () => selectMath(m.id));
+    zone.appendChild(node);
+  });
+
+  tl.appendChild(zone);
+}
+
+// ── Mostrar detalle ──
+let currentTab = 'ctx';
+let currentId  = null;
+
+function selectMath(id) {
+  if (currentId === id) {
+    // Deselect
+    currentId = null;
+    document.querySelectorAll('.tl-node').forEach(n => n.classList.remove('active'));
+    document.getElementById('detailPanel').classList.remove('open');
+    return;
+  }
+  currentId = id;
+  document.querySelectorAll('.tl-node').forEach(n => n.classList.remove('active'));
+  document.querySelector(`.tl-node[data-id="${id}"]`).classList.add('active');
+  renderDetail(id);
+  document.getElementById('detailPanel').classList.add('open');
+  document.getElementById('detailPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderDetail(id) {
+  const m = MATH.find(x => x.id === id);
+  const eraLabel = ERAS[m.era].label;
+  const card = document.getElementById('detailCard');
+  const ctxText   = m.context  || m.summary      || '';
+  const contribs  = m.contributions || m.contrib  || [];
+  const datesMeta = m.location ? `${m.dates} · ${m.location}` : m.dates;
+
+  card.innerHTML = `
+    <div class="detail-head">
+      <div class="detail-icon">${m.icon}</div>
+      <div class="detail-meta">
+        <span class="detail-era-tag era-tag-${m.era}">${eraLabel}</span>
+        <div class="detail-name">${m.name}</div>
+        <div class="detail-dates">${datesMeta}</div>
+      </div>
+    </div>
+    <div class="detail-tabs">
+      <button class="tab-btn active" onclick="switchTab('ctx',this)">Contexto histórico</button>
+      <button class="tab-btn" onclick="switchTab('contrib',this)">Aportaciones geométricas</button>
+      <button class="tab-btn" onclick="switchTab('teach',this)">Para la enseñanza</button>
+    </div>
+    <div class="tab-pane active" id="pane-ctx">
+      <p class="ctx-text">${ctxText}</p>
+    </div>
+    <div class="tab-pane" id="pane-contrib">
+      <ul class="contrib-list">
+        ${contribs.map(c => `<li>${c}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="tab-pane" id="pane-teach">
+      <div class="mkt-strip">
+        <span class="mkt-label">Tipo de conocimiento MKT:</span>
+        ${(m.mkt||[]).map(k => `<span class="mkt-badge ${MKT_LABELS[k].cls}">${MKT_LABELS[k].txt}</span>`).join('')}
+      </div>
+      <div class="teach-block">
+        <span class="teach-label">💡 Relevancia para la enseñanza de la geometría</span>
+        ${m.teaching}
+      </div>
+      ${m.reflection ? `<div style="margin-top:.85rem;background:var(--gold-bg);border:1px solid var(--gold-bd);border-radius:9px;padding:.75rem 1rem;display:flex;gap:.6rem;align-items:flex-start;">
+        <span style="font-size:1.1rem;flex-shrink:0;margin-top:.05rem;">🪞</span>
+        <div>
+          <div style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#92400e;margin-bottom:.3rem;">Pregunta de reflexión docente</div>
+          <div style="font-size:.8rem;color:#78350f;line-height:1.65;">${m.reflection}</div>
+        </div>
+      </div>` : ''}
+    </div>
+  `;
+  currentTab = 'ctx';
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(`pane-${name}`).classList.add('active');
+  currentTab = name;
+}
+
+// ── Renderizar libros de los Elementos ──
+function renderLibros() {
+  const grid = document.getElementById('librosGrid');
+  grid.innerHTML = LIBROS.map(l => `
+    <div class="libro-chip">
+      <div>
+        <div class="libro-num">Libro ${l.n}</div>
+      </div>
+      <div>
+        <div class="libro-text">${l.cont}</div>
+        <div class="libro-ref">Fuente: ${l.ref}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchElemTab(name, btn) {
+  document.querySelectorAll('.elem-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.elem-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(`pane-${name}`).classList.add('active');
+}
+
+// ── Pestañas de página (nivel sección) ──
+function pageTab(name, btn) {
+  document.querySelectorAll('.page-pane').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.page-tab').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+
+// ── Pestañas internas compartidas (Transición / Nociones / Reflexión) ──
+function secTab(group, name, btn) {
+  var prefix = group + '-';
+  document.querySelectorAll('[id^="' + prefix + '"].sec-pane').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(prefix + name).classList.add('active');
+  btn.closest('.sec-tabs').querySelectorAll('.sec-tab').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+
+// ── Generar botones de era ──
+(function initEras() {
+  const container = document.getElementById('eraTabs');
+  const eraOrder = ['prehelena','griega','helenismo','moderna','contemporanea'];
+  eraOrder.forEach(key => {
+    const e = ERAS[key];
+    const btn = document.createElement('button');
+    btn.className = 'era-tab-btn';
+    btn.dataset.era = key;
+    btn.innerHTML = `<span class="era-tab-name">${e.icon} ${e.label}</span><span class="era-tab-dates">${e.sublabel}</span>`;
+    btn.addEventListener('click', () => switchEra(key));
+    container.appendChild(btn);
+  });
+  switchEra('prehelena');
+})();
+
+renderLibros();
+</script>
+</body>
+</html>
